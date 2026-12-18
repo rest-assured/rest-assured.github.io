@@ -164,6 +164,14 @@ The JDK client is shared by all requests with the same settings, so they reuse i
 RestAssured.config = RestAssured.config().httpClient(httpClientConfig().reuseHttpClientInstance());
 ```
 
+The shared clients stay open between tests, and `RestAssured.reset()` doesn't close them, so the tests reuse their connections. Their threads keep the class loader that loaded REST Assured in memory, though. When that class loader is discarded, for example when a framework stops a test application that has its own class loader or before a hot reload, close them (since REST Assured 7.0.1):
+
+```java
+RestAssured.closeHttpClients();
+```
+
+Each client is closed once the responses that use it are done. Requests sent after that get new clients, so it's safe to call at any time, but the new clients have to open new connections.
+
 To customize the client beyond the settings below, use the builder of its library. For the JDK client that's `java.net.http.HttpClient.Builder`:
 
 ```java

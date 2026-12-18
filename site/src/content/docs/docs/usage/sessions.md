@@ -74,6 +74,8 @@ then().
           statusCode(200);
 ```
 
+When REST Assured follows a redirect, the session filter also catches a session id that a response along the way sets, and sends it on the next hops of the redirect (since REST Assured 7.0.1). So a form login that creates the session and then redirects keeps that session. `CookieFilter` does the same with all cookies.
+
 To get session id caught by the `SessionFilter` you can do like this:
 
 ```java
