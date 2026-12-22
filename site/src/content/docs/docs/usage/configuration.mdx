@@ -170,7 +170,9 @@ The shared clients stay open between tests, and `RestAssured.reset()` doesn't cl
 RestAssured.closeHttpClients();
 ```
 
-Each client is closed once the responses that use it are done. Requests sent after that get new clients, so it's safe to call at any time, but the new clients have to open new connections.
+Each client that supports explicit shutdown is closed once the responses that use it are done. Requests sent after that get new clients, so it's safe to call at any time, but the new clients have to open new connections.
+
+For the default JDK HTTP client, explicit shutdown requires Java 21 or later. On Java 17, `closeHttpClients()` removes the shared clients from REST Assured's cache, but cannot close the JDK clients themselves. Java 17 still closes idle connections on its own schedule. If your test framework needs to explicitly shut down the JDK HTTP client before discarding its class loader, run it on Java 21 or later.
 
 To customize the client beyond the settings below, use the builder of its library. For the JDK client that's `java.net.http.HttpClient.Builder`:
 
