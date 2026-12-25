@@ -467,6 +467,8 @@ spring_security_mock_annotations_example() {
 }
 ```
 
+RestAssuredMockMvc leaves a security context that the test sets itself, such as the one from `@WithMockUser`, in place, so it's there for every request in the test and not only the first one. A security context that you set with `auth()` is cleared after the request.
+
 ## Common Spring module documentation
 
 ### Note on parameters

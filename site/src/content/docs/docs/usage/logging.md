@@ -84,6 +84,8 @@ There's also a shortcut for enabling logging of the request and response for all
 RestAssured.enableLoggingOfRequestAndResponseIfValidationFails();
 ```
 
+For a `text/event-stream` response, logging if validation fails writes `<streaming body not logged>` instead of the body. A server-sent events endpoint often never ends its response, so reading the body to log it would hang the test, even one that only checks the status code. Logging that you ask for explicitly, such as `log().all()`, still logs the body.
+
 You can also use `onFailMessage` to add a message that's shown when a test fails. For example:
 
 ```java
